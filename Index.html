@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Madayush AR Project</title>
+    <script src="https://aframe.io/releases/1.2.0/aframe.min.js"></script>
+    <script src="https://raw.githack.com/AR-js-org/AR.js/master/aframe/build/aframe-ar.js"></script>
+  </head>
+
+  <body style="margin: 0px; overflow: hidden;">
+    <a-scene embedded arjs="sourceType: webcam; debugUIEnabled: false;">
+      
+      <a-assets>
+        <video id="myVideo" src="video.mp4" preload="auto" loop="true" crossorigin="anonymous" webkit-playsinline playsinline></video>
+      </a-assets>
+
+      <a-marker type="pattern" url="pattern.patt">
+        <a-video src="#myVideo" width="1.6" height="0.9" rotation="-90 0 0" position="0 0 0"></a-video>
+      </a-marker>
+
+      <a-entity camera></a-entity>
+    </a-scene>
+
+    <script>
+      // Browser security ki wajah se tap karne par hi video play hoti hai
+      window.addEventListener('click', function () {
+        var v = document.querySelector('#myVideo');
+        if (v.paused) {
+          v.play();
+        } else {
+          v.pause();
+        }
+      });
+    </script>
+  </body>
+</html>
